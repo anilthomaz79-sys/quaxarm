@@ -205,8 +205,10 @@ a {
   overflow: hidden;
   border: 1px solid var(--line);
   aspect-ratio: 4 / 3;
-  background: #07070b;
+  background: #1c1c24;
   position: relative;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
 }
 
 .hero-photo img {
@@ -214,6 +216,10 @@ a {
   height: 100%;
   object-fit: cover;
   object-position: center;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
 }
 
 .hero .stats {
@@ -372,15 +378,21 @@ a {
 .card.card-visual {
   padding: 0 0 22px;
   overflow: hidden;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
 }
 
 .card-photo {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   object-position: center;
   margin: 0 0 18px;
   display: block;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
 }
 
 .card-photo--lower {
@@ -404,8 +416,10 @@ a {
   border-radius: 24px;
   overflow: hidden;
   border: 1px solid var(--line);
-  aspect-ratio: 21 / 8;
-  background: #07070b;
+  aspect-ratio: 16 / 9;
+  background: #1c1c24;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
 }
 
 .photo-band img {
@@ -413,12 +427,20 @@ a {
   height: 100%;
   object-fit: cover;
   object-position: center;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
 }
 
 .card:hover {
   background: var(--card-hover);
   border-color: rgba(196, 181, 253, 0.28);
   transform: translateY(-3px);
+}
+
+.card.card-visual:hover {
+  transform: none;
 }
 
 .card .icon {
@@ -808,7 +830,7 @@ select:focus {
 
   .hero-photo {
     order: -1;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 4 / 3;
   }
 
   .photo-band {
@@ -819,8 +841,15 @@ select:focus {
     aspect-ratio: 4 / 3;
   }
 
-  .card:hover {
+  .card:hover,
+  .card.card-visual:hover {
     transform: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    animation: none;
   }
 
   .stat {
