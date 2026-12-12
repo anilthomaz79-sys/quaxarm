@@ -213,15 +213,7 @@ a {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(0.78) brightness(0.72);
-}
-
-.hero-photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(7, 7, 11, 0.12), rgba(7, 7, 11, 0.45));
-  pointer-events: none;
+  object-position: center;
 }
 
 .hero .stats {
@@ -386,9 +378,9 @@ a {
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
+  object-position: center;
   margin: 0 0 18px;
   display: block;
-  filter: saturate(0.82) brightness(0.78);
 }
 
 .card-photo--lower {
@@ -420,7 +412,7 @@ a {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(0.78) brightness(0.7);
+  object-position: center;
 }
 
 .card:hover {
@@ -821,6 +813,14 @@ select:focus {
 
   .photo-band {
     aspect-ratio: 16 / 9;
+  }
+
+  .card-photo {
+    aspect-ratio: 4 / 3;
+  }
+
+  .card:hover {
+    transform: none;
   }
 
   .stat {
