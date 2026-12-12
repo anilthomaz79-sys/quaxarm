@@ -188,7 +188,44 @@ a {
 }
 
 .hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 40px 48px;
+  align-items: center;
   padding: 108px 0 56px;
+}
+
+.hero-copy {
+  min-width: 0;
+}
+
+.hero-photo {
+  margin: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  aspect-ratio: 4 / 3;
+  background: #07070b;
+  position: relative;
+}
+
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.78) brightness(0.72);
+}
+
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 7, 11, 0.12), rgba(7, 7, 11, 0.45));
+  pointer-events: none;
+}
+
+.hero .stats {
+  grid-column: 1 / -1;
 }
 
 .eyebrow {
@@ -338,6 +375,52 @@ a {
   padding: 26px;
   min-height: 100%;
   transition: transform 0.35s var(--ease), border-color 0.35s var(--ease), background 0.35s var(--ease);
+}
+
+.card.card-visual {
+  padding: 0 0 22px;
+  overflow: hidden;
+}
+
+.card-photo {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  margin: 0 0 18px;
+  display: block;
+  filter: saturate(0.82) brightness(0.78);
+}
+
+.card-photo--lower {
+  object-position: 70% 80%;
+}
+
+.card-visual h3,
+.card-visual p,
+.card-visual .lede {
+  padding-left: 22px;
+  padding-right: 22px;
+}
+
+.card-visual ul {
+  margin-left: 22px;
+  margin-right: 22px;
+}
+
+.photo-band {
+  margin: 8px 0 8px;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  aspect-ratio: 21 / 8;
+  background: #07070b;
+}
+
+.photo-band img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.78) brightness(0.7);
 }
 
 .card:hover {
@@ -719,6 +802,7 @@ select:focus {
 }
 
 @media (max-width: 900px) {
+  .hero,
   .stats,
   .grid-3,
   .grid-4,
@@ -728,6 +812,15 @@ select:focus {
   .product,
   .phase {
     grid-template-columns: 1fr;
+  }
+
+  .hero-photo {
+    order: -1;
+    aspect-ratio: 16 / 9;
+  }
+
+  .photo-band {
+    aspect-ratio: 16 / 9;
   }
 
   .stat {
