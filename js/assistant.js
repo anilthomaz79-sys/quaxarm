@@ -253,9 +253,13 @@
         "based",
         "headquarters",
         "hq",
+        "worldwide",
+        "world",
+        "remote",
+        "agnostic",
       ],
       answer:
-        "Programmes and solutions can be delivered anywhere in the world. For a conversation, email is usually the fastest start.",
+        "The office is in Kochi, Kerala, India. Delivery is location-agnostic. For a conversation, email is usually the fastest start.",
       links: [{ href: CONTACT, label: "Contact" }],
     },
   ];
